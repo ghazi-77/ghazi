@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "CloudLecture": {
+      "title": "CloudLecture",
+      "description": "User-scoped lecture metadata and academic transcripts synced to Firestore without uploading local audio files.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user (immutable)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Lecture title (1-200 characters)."
+        },
+        "courseName": {
+          "type": "string",
+          "description": "Course or subject name (1-120 characters)."
+        },
+        "lecturerName": {
+          "type": "string",
+          "description": "Optional lecturer name (up to 120 characters). Omitted when null."
+        },
+        "durationMs": {
+          "type": "integer",
+          "description": "Recording duration in milliseconds (>= 0)."
+        },
+        "transcriptionStatus": {
+          "type": "string",
+          "enum": [
+            "NOT_STARTED",
+            "PREPARING",
+            "AWAITING_CONSENT",
+            "IN_PROGRESS",
+            "PAUSED",
+            "COMPLETED",
+            "FAILED"
+          ],
+          "description": "Current transcription lifecycle state."
+        },
+        "reviewStatus": {
+          "type": "string",
+          "enum": [
+            "UNREVIEWED",
+            "IN_REVIEW",
+            "APPROVED"
+          ],
+          "description": "Academic review state."
+        },
+        "rawTranscript": {
+          "type": "string",
+          "description": "Optional immutable raw transcript text (up to 150000 characters)."
+        },
+        "refinedTranscript": {
+          "type": "string",
+          "description": "Optional refined academic transcript text (up to 150000 characters)."
+        },
+        "segmentCount": {
+          "type": "integer",
+          "description": "Number of diarized segments (>= 0)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned creation timestamp (clients must submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned last update timestamp (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "courseName",
+        "durationMs",
+        "transcriptionStatus",
+        "reviewStatus",
+        "segmentCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/lectures/{lectureId}": {
+      "schema": {
+        "$ref": "#/entities/CloudLecture"
+      },
+      "description": "Per-user cloud lecture archive isolated strictly to request.auth.uid == userId."
+    }
+  }
+}

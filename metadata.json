@@ -1,0 +1,6 @@
+{
+  "name": "LectureMind AI",
+  "description": "Standalone Android AI lecture recording, Arabic/Yemeni-aware transcription, speaker diarization, academic filtering, and RTL DOCX/PDF/TXT export app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
